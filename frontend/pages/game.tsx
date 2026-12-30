@@ -151,8 +151,9 @@ export default function Game() {
       let data = getReducedCanvas();
       let stringdata = JSON.stringify(data);
       if (stringdata !== prev) {
-        console.log("called");
+        console.log("socket event");
         socket?.send(getBitArrayBuffer(data));
+        console.log("socket event sent \n");
       }
       return stringdata;
     });
